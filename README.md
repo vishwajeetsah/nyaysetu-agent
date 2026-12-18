@@ -31,3 +31,10 @@ Google AI Studio + Gemini multimodal, Cloud Run publish, React/Vite, server PDF 
 
 ## Builder
 Vishwajeet Sah, B.A. LL.B. (Hons), Dr. Harisingh Gour Vishwavidyalaya, Sagar. Google Student Ambassador, Para Legal Volunteer DLSA Sagar. Gemini 4 Sprints, Open Innovation / AI for India. Government-initiative public-good, not commercial.
+
+## How jury can test in 2 minutes
+1. Open live app, Hindi toggle.
+2. Type: "Main mahila hoon, pati ne ghar se nikala, paisa nahi hai" → Section 12(c) likely eligible → DLSA packet PDF.
+3. Upload sample cheque notice photo → Criminal Section 138, no invented deadline.
+4. Voice mic Hindi → transcription, typing fallback.
+5. Download PDF → clean A4 application + checklist.
