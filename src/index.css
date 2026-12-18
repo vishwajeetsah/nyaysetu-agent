@@ -1,0 +1,660 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #FAF7F1;
+  --color-paper: #FFFDF9;
+  --color-parchment: #F2ECE0;
+  --color-parchment-deep: #E8DFCE;
+  --color-rule: #DDD2BE;
+  --color-rule-soft: #E9E1D2;
+
+  --color-espresso: #23170F;
+  --color-walnut: #3E2719;
+  --color-walnut-hover: #2C1A10;
+  --color-umber: #594435;
+  --color-cocoa: #6E5948;
+
+  --color-gold: #A67C2E;
+  --color-gold-ink: #785516;
+  --color-gold-line: #C8A152;
+  --color-gold-soft: #F3E8CE;
+
+  --color-olive: #214B34;
+  --color-olive-bg: #ECF3EE;
+  --color-olive-line: #C4D9CA;
+
+  --color-garnet: #7A231A;
+  --color-garnet-bg: #F9EDEB;
+  --color-garnet-line: #E3C2BE;
+
+  --color-ochre: #6B490E;
+  --color-ochre-bg: #F8F0DF;
+  --color-ochre-line: #E2CFA8;
+
+  --font-display: "Fraunces", "Tiro Devanagari Hindi", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-ivory);
+    color: var(--color-espresso);
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html[lang="hi"] body {
+    line-height: 1.7;
+  }
+
+  html[lang="hi"] h1,
+  html[lang="hi"] h2,
+  html[lang="hi"] h3 {
+    line-height: 1.32;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button, a, input, textarea, select {
+    font: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 2px;
+  }
+}
+
+@keyframes nyay-indeterminate {
+  0% {
+    transform: translateX(-100%) scaleX(0.35);
+  }
+  50% {
+    transform: translateX(40%) scaleX(0.6);
+  }
+  100% {
+    transform: translateX(105%) scaleX(0.35);
+  }
+}
+
+.nyay-progress-bar {
+  animation: nyay-indeterminate 1.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  transform-origin: left center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .nyay-progress-bar {
+    animation: none;
+    transform: translateX(0) scaleX(0.5);
+  }
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 13mm 14mm 14mm 14mm;
+  }
+
+  html,
+  body {
+    width: 100%;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #FFFFFF !important;
+    color: #1F140D !important;
+    font-family: var(--font-sans);
+    font-size: 9.5pt;
+    line-height: 1.48;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  html[lang="hi"] body {
+    line-height: 1.62;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-root,
+  .print-main,
+  .print-grid,
+  .print-col {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #FFFFFF !important;
+  }
+
+  .print-only {
+    display: block !important;
+    width: 100%;
+    color: #1F140D;
+  }
+
+  .print-frame {
+    width: 100%;
+    border-collapse: collapse;
+    border-spacing: 0;
+  }
+
+  .print-frame > tbody > tr {
+    break-inside: auto;
+    page-break-inside: auto;
+  }
+
+  .print-frame-cell {
+    padding: 0;
+    vertical-align: top;
+  }
+
+  .print-footer-spacer {
+    height: 11mm;
+  }
+
+  .print-running-footer {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-top: 0.6pt solid #CFC3AF;
+    padding-top: 2.2mm;
+    background: #FFFFFF;
+    color: #635041;
+    font-size: 7.8pt;
+    line-height: 1.3;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .print-running-footer strong {
+    color: #3E2719;
+    font-weight: 700;
+  }
+
+  .print-page-rule {
+    border-top: 1.5pt solid #8C6520;
+    border-bottom: 0.5pt solid #CFC3AF;
+    height: 2.2pt;
+    margin-bottom: 5mm;
+  }
+
+  .print-doc-header {
+    text-align: center;
+    padding-bottom: 3.5mm;
+    border-bottom: 0.75pt solid #CFC3AF;
+    margin-bottom: 4.5mm;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .print-doc-title {
+    font-family: var(--font-display);
+    font-size: 16.5pt;
+    font-weight: 600;
+    color: #1F140D;
+    margin: 0;
+    line-height: 1.25;
+  }
+
+  .print-doc-subtitle {
+    font-size: 8.8pt;
+    color: #4D3A2D;
+    margin: 1.2mm 0 0;
+  }
+
+  .print-doc-meta {
+    font-size: 8.4pt;
+    font-weight: 600;
+    margin: 1.4mm 0 0;
+  }
+
+  .print-text-garnet {
+    color: #7A231A !important;
+  }
+
+  .print-text-gold {
+    color: #785516 !important;
+  }
+
+  .print-text-olive {
+    color: #214B34 !important;
+  }
+
+  .print-bold {
+    font-weight: 600;
+  }
+
+  .print-bracket {
+    color: #6B490E;
+    background: #FBF5E8;
+    font-weight: 600;
+    padding: 0 1.5pt;
+    border-radius: 1.5pt;
+  }
+
+  .print-addressee-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8mm;
+    margin-bottom: 4.5mm;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-addressee p {
+    margin: 0 0 0.8mm;
+    font-size: 9.5pt;
+    line-height: 1.42;
+  }
+
+  .print-photo-box {
+    width: 21mm;
+    height: 25mm;
+    border: 0.7pt dashed #CFC3AF;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 7pt;
+    color: #635041;
+    line-height: 1.3;
+    flex-shrink: 0;
+  }
+
+  .print-details-table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    margin-bottom: 4mm;
+  }
+
+  .print-col-label {
+    width: 33%;
+  }
+
+  .print-col-value {
+    width: 67%;
+  }
+
+  .print-details-table tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-details-table th,
+  .print-details-table td {
+    border: 0.6pt solid #CFC3AF;
+    padding: 1.45mm 2.5mm;
+    vertical-align: top;
+    text-align: left;
+    word-wrap: break-word;
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .print-details-table th {
+    background: #F6F2EA;
+    color: #4D3A2D;
+    font-size: 8.4pt;
+    font-weight: 600;
+  }
+
+  .print-details-table td {
+    background: #FFFFFF;
+    color: #1F140D;
+    font-size: 9pt;
+  }
+
+  .print-box {
+    border: 0.6pt solid #CFC3AF;
+    border-radius: 2pt;
+    padding: 2.6mm 3.5mm;
+    margin: 3.5mm 0;
+  }
+
+  .print-box-tint {
+    background: #F6F2EA;
+    color: #4D3A2D;
+    border-color: #CFC3AF;
+  }
+
+  .print-box-garnet {
+    background: #FBF0EE;
+    color: #7A231A;
+    border-color: #DFBDB8;
+  }
+
+  .print-box-ochre {
+    background: #FBF5E8;
+    color: #6B490E;
+    border-color: #E0CFA8;
+  }
+
+  .print-box-title {
+    font-size: 8.8pt;
+    font-weight: 700;
+    margin: 0 0 1mm;
+  }
+
+  .print-box-body {
+    font-size: 8.4pt;
+    line-height: 1.45;
+    margin: 0;
+  }
+
+  .print-section {
+    margin-top: 4mm;
+  }
+
+  .print-section-heading {
+    font-family: var(--font-sans);
+    font-size: 10pt;
+    font-weight: 700;
+    color: #3E2719;
+    border-bottom: 0.75pt solid #CFC3AF;
+    padding-bottom: 1.2mm;
+    margin: 0 0 2.5mm;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .print-facts-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .print-facts-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 2mm;
+    margin-bottom: 1.8mm;
+    font-size: 9.2pt;
+    line-height: 1.48;
+  }
+
+  .print-list-num {
+    width: 5.5mm;
+    flex-shrink: 0;
+    font-weight: 600;
+    color: #4D3A2D;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .print-list-text {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .print-body-text {
+    font-size: 9.2pt;
+    line-height: 1.48;
+    margin: 0;
+  }
+
+  .print-declaration-block {
+    margin-top: 5mm;
+    padding-top: 3mm;
+    border-top: 0.6pt solid #CFC3AF;
+  }
+
+  .print-declaration-text {
+    font-size: 8.4pt;
+    color: #4D3A2D;
+    font-style: italic;
+    margin: 0;
+    line-height: 1.45;
+  }
+
+  .print-signature-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 10mm;
+    margin-top: 10mm;
+  }
+
+  .print-date-col p {
+    font-size: 8.8pt;
+    margin: 0 0 1.4mm;
+  }
+
+  .print-sig-col {
+    text-align: center;
+  }
+
+  .print-sig-line {
+    border-top: 0.75pt solid #4D3A2D;
+    padding-top: 1.6mm;
+    min-width: 66mm;
+    font-size: 8.2pt;
+    color: #4D3A2D;
+  }
+
+  .print-edited-body {
+    font-size: 9.6pt;
+    line-height: 1.55;
+  }
+
+  .print-edited-tag {
+    font-size: 8pt;
+    font-weight: 600;
+    color: #635041;
+    margin: 0 0 3mm;
+  }
+
+  .print-edited-line {
+    margin: 0 0 1.2mm;
+    word-wrap: break-word;
+    overflow-wrap: anywhere;
+  }
+
+  .print-edited-spacer {
+    height: 3mm;
+  }
+
+  .print-major-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 6mm;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .print-major-title {
+    font-family: var(--font-display);
+    font-size: 13.5pt;
+    font-weight: 600;
+    color: #1F140D;
+    margin: 0;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .print-major-meta {
+    font-size: 8.2pt;
+    font-weight: 600;
+    color: #785516;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .print-intro-text {
+    font-size: 8.6pt;
+    color: #4D3A2D;
+    margin: 1.2mm 0 3.5mm;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .print-check-group {
+    margin-bottom: 3.5mm;
+  }
+
+  .print-check-group-title {
+    font-family: var(--font-sans);
+    font-size: 9.2pt;
+    font-weight: 700;
+    color: #3E2719;
+    border-bottom: 0.75pt solid #CFC3AF;
+    padding-bottom: 1mm;
+    margin: 0 0 1.5mm;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .print-check-table,
+  .print-next-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+
+  .print-check-table tr,
+  .print-next-table tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-check-box-cell {
+    width: 6.5mm;
+    padding: 1.8mm 0;
+    vertical-align: top;
+  }
+
+  .print-checkbox {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.7mm;
+    height: 3.7mm;
+    border: 0.9pt solid #4D3A2D;
+    border-radius: 0.8pt;
+    background: #FFFFFF;
+    margin-top: 0.4mm;
+  }
+
+  .print-checkbox-checked {
+    background: #3E2719;
+    border-color: #3E2719;
+  }
+
+  .print-checkbox-tick {
+    width: 2.8mm;
+    height: 2.8mm;
+    display: block;
+  }
+
+  .print-check-text-cell {
+    padding: 1.6mm 0;
+    border-bottom: 0.45pt solid #E0D6C6;
+    vertical-align: top;
+  }
+
+  .print-check-table tr:last-child .print-check-text-cell {
+    border-bottom: none;
+  }
+
+  .print-check-title {
+    font-size: 9.1pt;
+    font-weight: 600;
+    color: #1F140D;
+    margin: 0;
+    line-height: 1.38;
+  }
+
+  .print-check-done {
+    color: #635041;
+  }
+
+  .print-check-note {
+    font-size: 8pt;
+    color: #635041;
+    margin: 0.5mm 0 0;
+    line-height: 1.38;
+  }
+
+  .print-next-section {
+    margin-top: 6mm;
+  }
+
+  .print-next-table {
+    border-top: 0.75pt solid #CFC3AF;
+  }
+
+  .print-next-num {
+    width: 8.5mm;
+    padding: 2mm 0;
+    vertical-align: top;
+    font-size: 9.4pt;
+    font-weight: 700;
+    color: #785516;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .print-next-body {
+    padding: 2mm 0;
+    border-bottom: 0.45pt solid #E0D6C6;
+    vertical-align: top;
+  }
+
+  .print-next-table tr:last-child .print-next-body {
+    border-bottom: none;
+  }
+
+  .print-next-title {
+    font-size: 9.4pt;
+    font-weight: 700;
+    color: #1F140D;
+    margin: 0;
+  }
+
+  .print-next-detail {
+    font-size: 8.5pt;
+    color: #4D3A2D;
+    margin: 0.6mm 0 0;
+    line-height: 1.44;
+  }
+
+  .print-cautions-list {
+    margin: 0;
+    padding-left: 4.5mm;
+    font-size: 8.3pt;
+    line-height: 1.44;
+    color: #4D3A2D;
+  }
+
+  .print-cautions-list li {
+    margin-bottom: 0.9mm;
+  }
+
+  .print-break-before {
+    break-before: page;
+    page-break-before: always;
+  }
+
+  .print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}

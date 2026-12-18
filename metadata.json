@@ -1,0 +1,11 @@
+{
+  "name": "NyaySetu",
+  "description": "Claim free legal aid in India. Share your matter in Hinglish text, voice, or a photo of your notice, check Section 12 eligibility in 4 questions, and generate a grounded DLSA application, document checklist, and next-step guide.",
+  "requestFramePermissions": [
+    "microphone",
+    "camera"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
